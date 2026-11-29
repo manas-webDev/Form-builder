@@ -98,7 +98,7 @@ export default function GeneratedForm() {
       setErrors(nextErrors);
       return;
     }
-    console.log('Form values:', values); // TODO: send these values to your API here
+    console.log('Form values:', values);
   }
 
   return (
@@ -316,7 +316,6 @@ export function generateHtmlCode(formMeta, fields) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
-    <!-- Tailwind CDN is for quick demos only. Use a proper Tailwind build in production. -->
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
   <body class="min-h-screen bg-[#E7EDFC] text-[#18181B] px-4 py-10 flex items-start justify-center">
@@ -366,7 +365,6 @@ ${fieldsHtml}
             return;
           }
         }
-        // TODO: handle form submission here (for example, send data to your server)
       });
     </script>
   </body>

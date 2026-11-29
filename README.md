@@ -1,36 +1,28 @@
 # FormCraft Studio
 
-A dynamic form builder built with React, Vite and Tailwind CSS. Design a form visually, test it in a live desktop or mobile preview, and export clean, ready-to-use **React (`.jsx`)** or **standalone HTML** code.
-
-
-
-**Live demo:** _add your deployed link here_
+A dynamic form builder built with React, Vite, and Tailwind CSS. Create forms visually, test them in desktop or mobile preview, and export React (`.jsx`) or HTML code.
 
 ## Features
 
-- **Visual builder** – add, edit, reorder, duplicate and delete fields
-- **9 field types** – Short Text, Long Text, Email, Password, Number, Date, Dropdown, Single Choice (radio) and Checkboxes
-- **Starter templates** – Login Form, Sign Up Form, or start from a Blank Form
-- **Field settings** – label, placeholder, helper text, required toggle, full or half width, and custom options for choice fields
-- **Look and feel** – 4 colour themes and 4 corner styles (Rounded, Medium, Subtle, Square)
-- **Live preview** – check the form on desktop and mobile sizes, with real validation and a success screen
-- **Validation** – required fields, email format and number checks, with clear error messages
-- **Code export** – copy or download `GeneratedForm.jsx`, `generated-form.html`, or plain `.txt` code
-- **Auto-save** – your work survives a page refresh (stored in `sessionStorage`)
-- **Responsive UI** – works on phones, tablets and desktops
+- Add, edit, reorder, duplicate, and delete form fields
+- 9 field types: Short Text, Long Text, Email, Password, Number, Date, Dropdown, Single Choice, and Checkboxes
+- Starter templates: Login Form, Sign Up Form, and Blank Form
+- Field customization: label, placeholder, helper text, required toggle, full/half width, and choice options
+- 4 color themes and 4 border styles (Rounded, Medium, Subtle, Square)
+- Live desktop (1440px) and mobile (390px) preview with validation
+- Export or copy code as `GeneratedForm.jsx`, `generated-form.html`, or `.txt`
+- Auto-saves current form in `sessionStorage` on page refresh
 
 ## Tech Stack
 
-| Tool | Use |
-|---|---|
-| React 19 | UI and state |
-| Vite | Dev server and build |
-| Tailwind CSS 4 | Styling |
-| Lucide React | Icons |
+- React 19
+- Vite
+- Tailwind CSS 4
+- Lucide React
 
-## Getting Started
+## Run Locally
 
-You need Node.js 20.19+ (or 22+).
+Requires Node.js 20.19+ (or 22+).
 
 ```bash
 npm install
@@ -39,7 +31,7 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-### Build for production
+## Build
 
 ```bash
 npm run build
