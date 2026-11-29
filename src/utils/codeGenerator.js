@@ -34,11 +34,9 @@ export function generateReactCode(formMeta, fields) {
   }));
 
   const fieldsJson = JSON.stringify(cleanFields, null, 2);
-  const title = safeJsx(formMeta.title || 'Contact Form');
+  const title = safeJsx(formMeta.title || 'Untitled Form');
   const description = safeJsx(formMeta.description || '');
   const submitLabel = safeJsx(formMeta.submitLabel || 'Submit');
-  const successTitle = safeJsx(formMeta.successTitle || 'Submitted!');
-  const successMessage = safeJsx(formMeta.successMessage || 'Thank you for your submission.');
 
   return `import { useState } from 'react';
 
@@ -74,7 +72,6 @@ function validateField(field, value) {
 export default function GeneratedForm() {
   const [values, setValues] = useState(buildInitialValues);
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
 
   function handleChange(id, newValue) {
     setValues({ ...values, [id]: newValue });
@@ -102,29 +99,6 @@ export default function GeneratedForm() {
       return;
     }
     console.log('Form values:', values); // TODO: send these values to your API here
-    setSubmitted(true);
-  }
-
-  if (submitted) {
-    return (
-      <div className="min-h-screen bg-[#E7EDFC] px-4 py-10 flex items-start justify-center">
-        <div className="w-full max-w-[680px] ${borderStyle.card} bg-[#FAF8F4] border border-white p-8 text-center shadow-xl space-y-4">
-          <h2 className="text-2xl font-bold text-[#18181B]">${successTitle}</h2>
-          <p className="text-sm text-[#71717A]">${successMessage}</p>
-          <button
-            type="button"
-            onClick={() => {
-              setValues(buildInitialValues());
-              setErrors({});
-              setSubmitted(false);
-            }}
-            className="px-5 py-2.5 text-xs font-semibold text-[#18181B] bg-white border border-[#E6E3DC] ${borderStyle.input}"
-          >
-            Reset Form
-          </button>
-        </div>
-      </div>
-    );
   }
 
   return (
@@ -332,11 +306,9 @@ export function generateHtmlCode(formMeta, fields) {
     .map((field) => buildHtmlField(field, borderStyle))
     .join('\n');
 
-  const title = safeHtml(formMeta.title || 'Contact Form');
+  const title = safeHtml(formMeta.title || 'Untitled Form');
   const description = safeHtml(formMeta.description || '');
   const submitLabel = safeHtml(formMeta.submitLabel || 'Submit');
-  const successTitle = safeHtml(formMeta.successTitle || 'Submitted!');
-  const successMessage = safeHtml(formMeta.successMessage || 'Thank you for your submission.');
 
   return `<!doctype html>
 <html lang="en">
@@ -363,11 +335,6 @@ ${fieldsHtml}
           ${submitLabel}
         </button>
       </form>
-
-      <div id="form-success" class="hidden py-6 text-center space-y-3">
-        <h2 class="text-2xl font-bold text-[#18181B]">${successTitle}</h2>
-        <p class="text-sm text-[#71717A]">${successMessage}</p>
-      </div>
     </main>
 
     <script>
@@ -399,8 +366,7 @@ ${fieldsHtml}
             return;
           }
         }
-        this.classList.add('hidden');
-        document.getElementById('form-success').classList.remove('hidden');
+        // TODO: handle form submission here (for example, send data to your server)
       });
     </script>
   </body>

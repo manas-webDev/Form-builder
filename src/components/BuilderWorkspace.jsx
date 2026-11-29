@@ -75,10 +75,6 @@ export function BuilderWorkspace({
   }
 
   function handleTemplateClick(template) {
-    if (fields.length > 0) {
-      const ok = window.confirm('Replace your current form with this template?');
-      if (!ok) return;
-    }
     onLoadTemplate(template);
   }
 
@@ -95,8 +91,8 @@ export function BuilderWorkspace({
       selectedField.type === 'checkbox');
 
   return (
-    <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-      <div className="rounded-[28px] overflow-hidden shadow-[0_24px_60px_-15px_rgba(30,41,59,0.12)] border border-white/80 grid grid-cols-1 lg:grid-cols-12">
+    <main className="w-full">
+      <div className="overflow-hidden shadow-[0_24px_60px_-15px_rgba(30,41,59,0.12)] border border-white/80 grid grid-cols-1 lg:grid-cols-12">
         {/* Left Sidebar + Form Canvas */}
         <div className="lg:col-span-8 bg-[#FAF8F4] p-5 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           <aside className="md:col-span-5 space-y-5">
@@ -155,6 +151,7 @@ export function BuilderWorkspace({
           </aside>
 
           <section className="md:col-span-7 space-y-4">
+            <h1 className="sr-only">Form Builder Workspace</h1>
             <div className="p-5 bg-white border border-[#E6E3DC] rounded-2xl space-y-3">
               <div>
                 <label htmlFor="form-title-input" className="text-[11px] font-medium text-[#71717A]">
@@ -184,7 +181,7 @@ export function BuilderWorkspace({
 
               <div>
                 <label htmlFor="form-success-title-input" className="text-[11px] font-medium text-[#71717A]">
-                  Success Title
+                  Preview Success Title
                 </label>
                 <input
                   id="form-success-title-input"
@@ -197,7 +194,7 @@ export function BuilderWorkspace({
 
               <div>
                 <label htmlFor="form-success-msg-input" className="text-[11px] font-medium text-[#71717A]">
-                  Success Message
+                  Preview Success Message
                 </label>
                 <input
                   id="form-success-msg-input"
@@ -284,8 +281,16 @@ export function BuilderWorkspace({
                   return (
                     <div
                       key={field.id}
+                      role="button"
+                      tabIndex={0}
                       onClick={() => onSelectField(field.id)}
-                      className={`p-4 rounded-2xl bg-white border cursor-pointer transition-all ${
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onSelectField(field.id);
+                        }
+                      }}
+                      className={`p-4 rounded-2xl bg-white border cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1C34EC] ${
                         isSelected
                           ? 'border-[#1C34EC] ring-2 ring-[#1C34EC]/15'
                           : 'border-[#E6E3DC] hover:border-[#C7C2B8]'
@@ -305,7 +310,7 @@ export function BuilderWorkspace({
                             disabled={index === 0}
                             onClick={() => onMoveField(index, index - 1)}
                             aria-label="Move up"
-                            className="p-1 text-[#71717A] hover:text-[#18181B] disabled:opacity-30 rounded"
+                            className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center text-[#71717A] hover:text-[#18181B] disabled:opacity-30 rounded"
                           >
                             <ArrowUp className="w-3.5 h-3.5" />
                           </button>
@@ -314,7 +319,7 @@ export function BuilderWorkspace({
                             disabled={index === fields.length - 1}
                             onClick={() => onMoveField(index, index + 1)}
                             aria-label="Move down"
-                            className="p-1 text-[#71717A] hover:text-[#18181B] disabled:opacity-30 rounded"
+                            className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center text-[#71717A] hover:text-[#18181B] disabled:opacity-30 rounded"
                           >
                             <ArrowDown className="w-3.5 h-3.5" />
                           </button>
@@ -322,7 +327,7 @@ export function BuilderWorkspace({
                             type="button"
                             onClick={() => onDuplicateField(field.id)}
                             aria-label="Duplicate"
-                            className="p-1 text-[#71717A] hover:text-[#1C34EC] rounded"
+                            className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center text-[#71717A] hover:text-[#1C34EC] rounded"
                           >
                             <Copy className="w-3.5 h-3.5" />
                           </button>
@@ -330,7 +335,7 @@ export function BuilderWorkspace({
                             type="button"
                             onClick={() => onDeleteField(field.id)}
                             aria-label="Delete"
-                            className="p-1 text-[#71717A] hover:text-[#E94E3D] rounded"
+                            className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center text-[#71717A] hover:text-[#E94E3D] rounded"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -361,7 +366,7 @@ export function BuilderWorkspace({
               )}
             </div>
 
-            <div className="pt-2 flex items-center justify-between gap-3">
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
               <label htmlFor="submit-btn-label" className="text-xs font-medium text-[#71717A]">
                 Submit Button Label
               </label>

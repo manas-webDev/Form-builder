@@ -260,6 +260,7 @@ export function PreviewWorkspace({ formMeta, fields, onBackToBuilder }) {
                             rows={3}
                             value={value || ''}
                             placeholder={field.placeholder}
+                            aria-invalid={showError}
                             onFocus={() => setFocusedFieldId(field.id)}
                             onBlur={() => {
                               setFocusedFieldId(null);
@@ -274,6 +275,7 @@ export function PreviewWorkspace({ formMeta, fields, onBackToBuilder }) {
                           <select
                             id={`preview-${field.id}`}
                             value={value || ''}
+                            aria-invalid={showError}
                             onFocus={() => setFocusedFieldId(field.id)}
                             onBlur={() => {
                               setFocusedFieldId(null);
@@ -359,6 +361,7 @@ export function PreviewWorkspace({ formMeta, fields, onBackToBuilder }) {
                               type={field.type}
                               value={value || ''}
                               placeholder={field.placeholder}
+                              aria-invalid={showError}
                               autoComplete={
                                 field.type === 'email'
                                   ? 'email'

@@ -7,6 +7,10 @@
 }
 
 @layer base {
+  html {
+    font-size: 18px;
+  }
+
   body {
     font-family: var(--font-sans);
     background: radial-gradient(circle at 20% 20%, #e7edfc 0%, #dce5fa 48%, #e9eefb 100%);

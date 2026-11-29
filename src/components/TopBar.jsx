@@ -17,7 +17,7 @@ export function TopBar({ activeTab, onChangeTab }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 bg-[#FAF8F4]/90 backdrop-blur-md border-b border-black/6">
+    <header className="sticky top-0 z-30 bg-gradient-to-r from-[#E7EDFC]/95 via-[#DCE5FA]/95 to-[#F6D8D2]/90 backdrop-blur-md border-b border-[#1C34EC]/10">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-8">
         <button
           type="button"
@@ -37,7 +37,7 @@ export function TopBar({ activeTab, onChangeTab }) {
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 className={`relative py-4 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1C34EC] rounded-sm ${
-                  isActive ? 'text-[#18181B] font-semibold' : 'text-[#71717A] hover:text-[#18181B]'
+                  isActive ? 'text-[#18181B] font-semibold' : 'text-[#52525B] hover:text-[#18181B]'
                 }`}
               >
                 {item.label}
@@ -71,7 +71,7 @@ export function TopBar({ activeTab, onChangeTab }) {
       </div>
 
       {mobileOpen && (
-        <nav className="md:hidden border-t border-black/6 bg-[#FAF8F4] px-4 py-3 space-y-1">
+        <nav className="md:hidden border-t border-[#1C34EC]/10 bg-[#E7EDFC] px-4 py-3 space-y-1">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -80,7 +80,7 @@ export function TopBar({ activeTab, onChangeTab }) {
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium min-h-[44px] flex items-center justify-between ${
-                  isActive ? 'bg-white text-[#18181B] font-semibold' : 'text-[#71717A] hover:bg-white/60'
+                  isActive ? 'bg-white text-[#18181B] font-semibold' : 'text-[#52525B] hover:bg-white/60'
                 }`}
               >
                 <span>{item.label}</span>

@@ -10,12 +10,12 @@ A dynamic form builder built with React, Vite and Tailwind CSS. Design a form vi
 
 - **Visual builder** – add, edit, reorder, duplicate and delete fields
 - **9 field types** – Short Text, Long Text, Email, Password, Number, Date, Dropdown, Single Choice (radio) and Checkboxes
-- **Starter templates** – Contact Form, Client Feedback, or start from a Blank Form
+- **Starter templates** – Login Form, Sign Up Form, or start from a Blank Form
 - **Field settings** – label, placeholder, helper text, required toggle, full or half width, and custom options for choice fields
 - **Look and feel** – 4 colour themes and 4 corner styles (Rounded, Medium, Subtle, Square)
 - **Live preview** – check the form on desktop and mobile sizes, with real validation and a success screen
 - **Validation** – required fields, email format and number checks, with clear error messages
-- **Code export** – copy or download `GeneratedForm.jsx` or `generated-form.html`
+- **Code export** – copy or download `GeneratedForm.jsx`, `generated-form.html`, or plain `.txt` code
 - **Auto-save** – your work survives a page refresh (stored in `sessionStorage`)
 - **Responsive UI** – works on phones, tablets and desktops
 

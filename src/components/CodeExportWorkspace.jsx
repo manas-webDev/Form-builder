@@ -23,18 +23,30 @@ export function CodeExportWorkspace({ formMeta, fields }) {
     }
   }
 
-  function handleDownload() {
-    const fileType =
-      format === 'html' ? 'text/html;charset=utf-8' : 'text/javascript;charset=utf-8';
-    const blob = new Blob([activeCode], { type: fileType });
+  // Helper function to download any code as a file
+  function saveTextAsFile(content, downloadName, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
     const url = URL.createObjectURL(blob);
 
     const link = document.createElement('a');
     link.href = url;
-    link.download = fileName;
+    link.download = downloadName;
     link.click();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function handleDownload() {
+    const fileType =
+      format === 'html' ? 'text/html;charset=utf-8' : 'text/javascript;charset=utf-8';
+    saveTextAsFile(activeCode, fileName, fileType);
+  }
+
+
+  function handleDownloadTxt() {
+    const txtFileName =
+      format === 'react' ? 'GeneratedForm.txt' : 'generated-form-html.txt';
+    saveTextAsFile(activeCode, txtFileName, 'text/plain;charset=utf-8');
   }
 
   return (
@@ -79,6 +91,16 @@ export function CodeExportWorkspace({ formMeta, fields }) {
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download {fileName}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownloadTxt}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#18181B] bg-white border border-[#E6E3DC] hover:border-[#1C34EC] rounded-xl transition-colors"
+                title="Download as plain .txt file (no browser icon)"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download .txt</span>
               </button>
             </div>
           </div>
@@ -134,7 +156,7 @@ export function CodeExportWorkspace({ formMeta, fields }) {
                 Ensure Tailwind CSS is enabled in your React / Vite / Next.js app.
               </li>
               <li>
-                Import and render <span className="font-mono text-[#18181B]">&lt;GeneratedForm /&gt;</span> on any page, or open the standalone <span className="font-mono text-[#18181B]">.html</span> file directly in a browser.
+                Import and render <span className="font-mono text-[#18181B]">&lt;GeneratedForm /&gt;</span> on any page, open the <span className="font-mono text-[#18181B]">.html</span> file in a browser, or use <span className="font-mono text-[#18181B]">Download .txt</span> to save plain code without a browser icon.
               </li>
             </ol>
           </div>
